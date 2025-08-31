@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Merger & Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PDF Merger & Image to PDF Converter</h1>
+            <p>Merge multiple PDF files and convert images to PDF in one go</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.bmp,.tiff,.tif,.webp">
+                <div class="upload-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Drag & drop files here or click to browse</p>
+                    <p class="subtext">Supports PDF, JPG, PNG, BMP, TIFF, and WebP files</p>
+                </div>
+            </div>
+
+            <div class="file-list" id="fileList">
+                <h3>Selected Files</h3>
+                <ul id="selectedFiles"></ul>
+            </div>
+
+            <button id="processBtn" class="process-button" disabled>Merge & Convert</button>
+
+            <div id="progressArea" class="progress-area hidden">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p class="progress-text">Processing files...</p>
+            </div>
+
+            <div id="resultArea" class="result-area hidden">
+                <p>Your file is ready!</p>
+                <a id="downloadLink" class="download-button" href="#">Download Merged PDF</a>
+            </div>
+
+            <div id="errorArea" class="error-area hidden">
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created by <a href="https://github.com/anywherecyber" target="_blank">anywherecyber</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
